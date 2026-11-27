@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TANVIR AI — Future Universe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#03060f; --card:rgba(10,17,36,0.92); --gold:#fbbf24; --cyan:#00f3ff; --pink:#ec4899; --purple:#8b5cf6; --muted:#94a3b8; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Hind Siliguri',sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { background:radial-gradient(circle at 50% 15%,#102447 0%,var(--bg) 75%); color:#f8fafc; min-height:100vh; padding-bottom:90px; overflow-x:hidden; }
+    @keyframes orbCycle {
+      0%,100% { background:radial-gradient(circle at 30% 25%,#fff,#00f3ff 45%,#002b55 90%); box-shadow:0 0 40px #00f3ff; }
+      20% { background:radial-gradient(circle at 30% 25%,#fff,#8b5cf6 45%,#240b4c 90%); box-shadow:0 0 40px #8b5cf6; }
+      40% { background:radial-gradient(circle at 30% 25%,#fff,#ec4899 45%,#4a0520 90%); box-shadow:0 0 40px #ec4899; }
+      60% { background:radial-gradient(circle at 30% 25%,#fff,#fbbf24 45%,#421803 90%); box-shadow:0 0 40px #fbbf24; }
+      80% { background:radial-gradient(circle at 30% 25%,#fff,#10b981 45%,#02261d 90%); box-shadow:0 0 40px #10b981; }
+    }
+    @keyframes spin3D { 0%{transform:rotate(0) scale(.96)} 50%{transform:rotate(180deg) scale(1.05)} 100%{transform:rotate(360deg) scale(.96)} }
+    @keyframes spinRing { to{transform:rotate(360deg)} }
+    #welcome-overlay { position:fixed; inset:0; z-index:999; background:radial-gradient(circle,#0a1430,#02040a); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; }
+    .orb-3d { width:130px; height:130px; border-radius:50%; position:relative; margin-bottom:22px; animation:orbCycle 6s infinite ease-in-out,spin3D 6s infinite linear; }
+    .orb-3d::after { content:""; position:absolute; inset:-14px; border-radius:50%; border:2px dashed rgba(0,243,255,.7); animation:spinRing 5s linear infinite reverse; }
+    .title-grad { font-family:'Orbitron',sans-serif; background:linear-gradient(90deg,#fff,#00f3ff,#ec4899,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .enter-btn { margin-top:20px; padding:12px 30px; border:none; border-radius:28px; font-weight:700; cursor:pointer; color:#03060f; background:linear-gradient(90deg,#00f3ff,#a855f7,#ec4899); box-shadow:0 0 24px rgba(0,243,255,.7); }
+    header { position:sticky; top:0; z-index:80; backdrop-filter:blur(14px); background:rgba(3,6,15,.92); border-bottom:1px solid rgba(0,243,255,.4); padding:10px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .mini-orb { width:26px; height:26px; border-radius:50%; animation:orbCycle 5s infinite linear,spin3D 4s infinite linear; }
+    .pill-btn { background:linear-gradient(90deg,#00f3ff,#8b5cf6); color:#03060f; border:none; padding:6px 12px; border-radius:16px; font-weight:700; font-size:.78rem; text-decoration:none; cursor:pointer; }
+    .container { max-width:720px; margin:0 auto; padding:14px; }
+    .banner { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border-radius:16px; margin-bottom:14px; background:linear-gradient(90deg,rgba(251,191,36,.16),rgba(139,92,246,.2)); border:1px solid rgba(251,191,36,.7); }
+    .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:14px; }
+    .tile { background:var(--card); border:1px solid rgba(0,243,255,.45); border-radius:14px; padding:10px 6px; text-align:center; cursor:pointer; font-size:.74rem; }
+    .tile span { display:block; font-size:1.2rem; margin-bottom:3px; }
+    .stage { position:relative; height:210px; display:flex; align-items:center; justify-content:center; margin:6px 0 14px; }
+    .planet { width:124px; height:124px; border-radius:50%; z-index:2; animation:orbCycle 7s infinite ease-in-out,spin3D 7s infinite linear; }
+    .ring1 { position:absolute; width:240px; height:86px; border:2px solid rgba(0,243,255,.7); border-radius:50%; transform:rotate(-22deg); pointer-events:none; }
+    .ring2 { position:absolute; width:200px; height:200px; border:2px dashed rgba(236,72,153,.7); border-radius:50%; animation:spinRing 10s linear infinite; pointer-events:none; }
+    .status-bar { display:flex; justify-content:space-between; align-items:center; background:var(--card); border:1px solid rgba(0,243,255,.5); border-radius:14px; padding:10px 14px; margin-bottom:10px; font-size:.85rem; color:var(--cyan); }
+    .chips { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
+    .chip { background:var(--card); border:1px solid rgba(251,191,36,.5); border-radius:18px; padding:7px; text-align:center; font-size:.78rem; cursor:pointer; }
+    .widgets { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+    .widget { background:var(--card); border:1px solid rgba(251,191,36,.45); border-radius:12px; padding:9px; }
+    .widget small { color:var(--gold); font-size:.7rem; display:block; }
+    .card { background:var(--card); border:1px solid rgba(0,243,255,.5); border-radius:18px; padding:14px; margin-bottom:16px; }
+    .chat-box { height:160px; overflow-y:auto; background:rgba(3,6,16,.88); border-radius:12px; padding:10px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .msg { max-width:85%; padding:8px 12px; border-radius:12px; font-size:.86rem; }
+    .msg.ai { align-self:flex-start; background:rgba(0,243,255,.14); border:1px solid rgba(0,243,255,.35); }
+    .msg.user { align-self:flex-end; background:linear-gradient(90deg,#ec4899,#8b5cf6); }
+    .input-row { display:flex; gap:8px; align-items:center; background:#0a0f1e; border:1px solid rgba(0,243,255,.6); border-radius:24px; padding:5px 6px 5px 14px; }
+    .input-row input { flex:1; background:none; border:none; color:#fff; outline:none; }
+    .send-btn { width:36px; height:36px; border-radius:50%; border:none; background:linear-gradient(135deg,#00f3ff,#8b5cf6); font-weight:800; cursor:pointer; }
+    .sec-title { color:var(--cyan); font-size:1.05rem; font-weight:700; margin:18px 0 10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+    .box { background:var(--card); border:1px solid rgba(0,243,255,.45); border-radius:15px; padding:13px; cursor:pointer; }
+    .box h4 { display:flex; justify-content:space-between; align-items:center; font-size:.98rem; margin-bottom:6px; }
+    .badge { font-size:.68rem; color:var(--gold); background:rgba(251,191,36,.18); padding:2px 8px; border-radius:10px; }
+    .box p { color:var(--muted); font-size:.83rem; line-height:1.5; }
+    .dl-box { margin-top:20px; text-align:center; padding:18px; border-radius:20px; background:linear-gradient(135deg,rgba(13,22,48,.95),rgba(36,12,58,.95)); border:1.5px solid var(--cyan); }
+    .dl-box p { color:#e2e8f0; font-size:.88rem; line-height:1.6; margin:8px auto 14px; max-width:500px; }
+    .nav { position:fixed; bottom:6px; left:50%; transform:translateX(-50%); width:calc(100% - 16px); max-width:700px; z-index:90; display:flex; justify-content:space-around; align-items:center; padding:8px; border-radius:20px; background:rgba(5,9,22,.96); border:1px solid rgba(0,243,255,.6); }
+    .nav a,.nav div { color:var(--muted); text-decoration:none; font-size:.72rem; text-align:center; cursor:pointer; }
+    .nav span { display:block; font-size:1.1rem; }
+    .mic { width:50px; height:50px; border-radius:50%; border:2px solid #fff; background:radial-gradient(circle,#ff004c,#8b5cf6); color:#fff; font-size:1.25rem; margin-top:-20px; cursor:pointer; }
+    .modal { position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.8); padding:20px; }
+    .modal-inner { background:#0b1224; border:1px solid var(--cyan); border-radius:18px; padding:20px; max-width:380px; width:100%; text-align:center; }
+    .modal-inner h3 { color:var(--gold); margin-bottom:8px; }
+    .modal-inner p { color:#cbd5e1; font-size:.9rem; margin-bottom:14px; line-height:1.5; }
+  </style>
+</head>
+<body>
+  <div id="welcome-overlay">
+    <div class="orb-3d"></div>
+    <div style="font-family:Orbitron;color:var(--cyan);font-size:.85rem;letter-spacing:2px;">WELCOME TO FUTURE</div>
+    <h1 class="title-grad" style="font-size:2.4rem;">TANVIR AI</h1>
+    <p style="color:var(--muted);max-width:340px;font-size:.9rem;margin-top:6px;">3D এনার্জি ও স্মার্ট AI সিস্টেমে স্বাগতম</p>
+    <button class="enter-btn" onclick="enterSite()">প্রবেশ করুন ➔</button>
+  </div>
+
+  <header>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="mini-orb"></div>
+      <strong class="title-grad" style="font-size:1.15rem;">TANVIR AI</strong>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <a href="#download-box" class="pill-btn">⬇ অ্যাপ</a>
+      <button class="pill-btn" style="padding:6px 9px;" onclick="popup('⚡ AI Energy','সিস্টেম অনলাইন আছে। নির্মাতা: তানভীর আহমেদ তৌকির।')">⚡</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="banner">
+      <div>
+        <strong style="color:var(--gold);font-size:.9rem;">👑 TANVIR AI APP • COMING SOON</strong>
+        <p style="font-size:.76rem;color:#e2e8f0;">তানভীর আহমেদ তৌকির কাজ করছেন — দ্রুতই অ্যাপ পাবেন!</p>
+      </div>
+      <a href="#download-box" class="pill-btn" style="background:linear-gradient(90deg,#fbbf24,#f59e0b);">ডাউনলোড</a>
+    </div>
+
+    <div style="margin-bottom:12px;">
+      <span style="color:#cbd5e1;font-size:.9rem;">স্বাগতম,</span>
+      <h2 class="title-grad" style="font-size:1.5rem;">TANVIR UNIVERSE</h2>
+    </div>
+
+    <div class="tiles">
+      <div class="tile" onclick="location.href='#download-box'"><span>📲</span>Download</div>
+      <div class="tile" onclick="toggleGF()"><span>💖</span>GF Mode</div>
+      <div class="tile" onclick="popup('🎛️ Screen Control','এই AI অ্যাপে ফটো এডিট ও স্ক্রিন কন্ট্রোল ফিচার যুক্ত হচ্ছে।')"><span>🎛️</span>Control</div>
+      <div class="tile" onclick="popup('🎨 Photo Studio','AI দিয়ে ছবি এডিট ও 3D পোস্টার প্রম্পট তৈরি করুন।')"><span>🖼️</span>Photo Edit</div>
+    </div>
+
+    <div class="stage">
+      <div class="ring2"></div>
+      <div class="ring1"></div>
+      <div class="planet"></div>
+    </div>
+
+    <div class="status-bar">
+      <span id="status-txt">✦ নমস্কার! আমি TANVIR AI, শুনছি...</span>
+      <small style="color:var(--gold);">3D CORE</small>
+    </div>
+
+    <div class="chips">
+      <div class="chip" onclick="quickAsk('একটি সুন্দর মজার কথা বলো')">💖 GF Chat</div>
+      <div class="chip" onclick="quickAsk('একটি সুন্দর ওয়েবসাইটের HTML কোড লিখে দাও')">💻 Code Gen</div>
+      <div class="chip" onclick="quickAsk('3D গেমিং লোগোর প্রম্পট দাও')">🎨 Photo Prompt</div>
+    </div>
+
+    <div class="widgets">
+      <div class="widget"><small>☀ System</small><strong>Active</strong></div>
+      <div class="widget"><small>📅 Today</small><strong id="today">27 Nov</strong></div>
+      <div class="widget"><small>⚡ AI Core</small><strong>3D-RGB</strong></div>
+    </div>
+
+    <div class="card" id="chat-card">
+      <div class="chat-box" id="chat-box">
+        <div class="msg ai">আসসালামু আলাইকুম! আমি <b>TANVIR AI</b>। প্রশ্ন লিখুন বা মাইক চাপুন।</div>
+      </div>
+      <div class="input-row">
+        <input id="chat-input" type="text" placeholder="এখানে লিখুন..." onkeydown="if(event.key==='Enter') sendMsg()" />
+        <button class="send-btn" onclick="sendMsg()">➤</button>
+      </div>
+    </div>
+
+    <div class="sec-title">⚡ ফিচারসমূহ</div>
+    <div class="grid" id="feat-grid"></div>
+
+    <div class="dl-box" id="download-box">
+      <span class="badge">🚀 COMING SOON</span>
+      <h3 style="margin-top:8px;">TANVIR AI মোবাইল অ্যাপ</h3>
+      <p>নির্মাতা <b style="color:var(--gold);">তানভীর আহমেদ তৌকির</b> অ্যাপটি নিয়ে কাজ করছেন। দ্রুতই এমন অ্যাপ পাবেন যা দিয়ে কাজ, ফটো এডিট এবং স্ক্রিন নিয়ন্ত্রণ করা যাবে।</p>
+      <button class="pill-btn" onclick="popup('📲 অ্যাপ শীঘ্রই আসছে','তানভীর আহমেদ তৌকির অ্যাপটি নিয়ে কাজ করছেন, খুব দ্রুতই পাবেন।')">⬇ Android App</button>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div onclick="scrollTo(0,0)"><span>🏠</span>Home</div>
+    <div onclick="toggleGF()"><span>💖</span>GF Mode</div>
+    <button class="mic" onclick="startVoice()">🎙️</button>
+    <a href="#download-box"><span>⬇</span>App</a>
+    <div onclick="document.getElementById('chat-input').focus()"><span>💬</span>Chat</div>
+  </nav>
+
+  <div class="modal" id="modal">
+    <div class="modal-inner">
+      <h3 id="m-title">তথ্য</h3>
+      <p id="m-body"></p>
+      <button class="pill-btn" onclick="document.getElementById('modal').style.display='none'">ঠিক আছে</button>
+    </div>
+  </div>
+
+  <script>
+    const APP = { worker: "PASTE_YOUR_WORKER_URL_HERE", gf: false };
+    const ITEMS = [
+      ["📱 স্ক্রিন নিয়ন্ত্রণ", "Smart", "ভয়েস ও কমান্ডে স্ক্রিন কন্ট্রোল ও অ্যাপ নিয়ন্ত্রণ।"],
+      ["💬 স্মার্ট চ্যাট", "24/7", "বাংলা ও ইংরেজিতে দ্রুত প্রশ্নোত্তর ও আড্ডা।"],
+      ["💻 কোড ও লেখা", "Pro", "HTML/CSS/JS কোড, স্ক্রিপ্ট ও আর্টিকেল তৈরি।"],
+      ["🎨 ফটো স্টুডিও", "Creative", "ফটো এডিট, থাম্বনেইল ও 3D প্রম্পট আইডিয়া।"],
+      ["💖 গার্লফ্রেন্ড মোড", "Special", "বন্ধুসুলভ ও মিষ্টি ভঙ্গিতে গল্প এবং অনুপ্রেরণা।"]
+    ];
+    document.getElementById("feat-grid").innerHTML = ITEMS.map(([t,b,d]) =>
+      `<div class="box" onclick="popup('${t}','${d}')"><h4><span>${t}</span><span class="badge">${b}</span></h4><p>${d}</p></div>`
+    ).join("");
+    document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+
+    function enterSite(){ document.getElementById("welcome-overlay").style.display="none"; }
+    function popup(t,b){ document.getElementById("m-title").textContent=t; document.getElementById("m-body").textContent=b; document.getElementById("modal").style.display="flex"; }
+    function toggleGF(){
+      APP.gf = !APP.gf;
+      document.getElementById("status-txt").textContent = APP.gf ? "💖 গার্লফ্রেন্ড মোড চালু!" : "✦ নমস্কার! আমি TANVIR AI, শুনছি...";
+      addMsg(APP.gf ? "গার্লফ্রেন্ড মোড অন করেছি 💖 বলো, কেমন আছো?" : "নরমাল AI মোডে ফিরে এসেছি।", "ai");
+    }
+    function quickAsk(t){ document.getElementById("chat-input").value=t; sendMsg(); }
+    function addMsg(txt,who){
+      const box=document.getElementById("chat-box"), el=document.createElement("div");
+      el.className="msg "+who; el.textContent=txt; box.appendChild(el); box.scrollTop=box.scrollHeight;
+    }
+    function sendMsg(){
+      const inp=document.getElementById("chat-input"), q=inp.value.trim();
+      if(!q) return; addMsg(q,"user"); inp.value="";
+      if(APP.worker !== "PASTE_YOUR_WORKER_URL_HERE"){
+        fetch(APP.worker,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,mode:APP.gf?"girlfriend":"assistant"})})
+          .then(r=>r.json()).then(d=>addMsg(d.reply||"উত্তর পাওয়া যায়নি।","ai")).catch(()=>addMsg("সংযোগ সমস্যা হচ্ছে।","ai"));
+      } else {
+        setTimeout(()=>addMsg(APP.gf?"তোমার কথা শুনে ভালো লাগলো 💖 API যুক্ত করলে আরও সুন্দর কথা বলব।":"বার্তা পেয়েছি! API URL যুক্ত করলে সরাসরি উত্তর দেব।","ai"),350);
+      }
+    }
+    function startVoice(){
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if(!SR) return popup("🎙️ Voice","ব্রাউজারে ভয়েস সাপোর্ট নেই, লিখে প্রশ্ন করুন।");
+      const rec = new SR(); rec.lang="bn-BD"; rec.start();
+      rec.onresult = e => { document.getElementById("chat-input").value = e.results[0][0].transcript; sendMsg(); };
+    }
+  </script>
+</body>
+</html>
